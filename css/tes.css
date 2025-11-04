@@ -1,0 +1,123 @@
+
+/* Pengaturan umum halaman Tes */
+.tes-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 5%;
+}
+
+.tes-hero {
+    text-align: center;
+    margin-bottom: 50px;
+    max-width: 800px;
+}
+
+.tes-hero h1 {
+    font-size: 3rem;
+    color: var(--primary-color); /* Merah */
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-color-faded);
+}
+
+/* Container Kartu Tes */
+.tes-card-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Gaya Kartu Tes Individu */
+.tes-card {
+    background-color: var(--secondary-color); /* Ungu gelap */
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tes-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(var(--primary-color), 0.3);
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.tes-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.tes-card p {
+    color: var(--text-color-faded);
+    margin-bottom: 20px;
+    min-height: 70px; /* Memastikan tinggi kartu seragam */
+}
+
+/* Level Kesulitan */
+.difficulty {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    color: var(--text-color-light);
+}
+
+.difficulty.easy {
+    background-color: #4CAF50; /* Hijau */
+}
+.difficulty.medium {
+    background-color: #FFC107; /* Kuning/Emas */
+    color: var(--background-dark);
+}
+.difficulty.hard {
+    background-color: var(--primary-color); /* Merah */
+}
+
+.start-quiz-btn {
+    width: 100%;
+}
+
+/* Gaya untuk Area Kuis Aktif */
+.quiz-active-area {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--background-darker);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+.quiz-active-area h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.quiz-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+/* Gaya untuk konten kuis (opsi jawaban, dll. - akan diisi oleh JS) */
+#quiz-content {
+    min-height: 200px; /* Jaga ruang saat kuis dimuat */
+    padding: 20px 0;
+}

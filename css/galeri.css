@@ -1,0 +1,163 @@
+.gallery-page {
+    width: 95%; /* Lebih lebar untuk menampung grid */
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* Gallery Hero */
+.gallery-hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.gallery-hero h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-color-faded);
+}
+
+/* Controls Section (Search & Filters) */
+.gallery-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    position: relative;
+    flex: 1;
+    margin-right: 20px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 10px 15px 10px 45px; /* Padding kiri untuk ikon */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    background-color: var(--background-darker);
+    color: var(--text-color-light);
+    font-size: 1rem;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-color-faded);
+}
+
+.filter-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-controls select {
+    padding: 10px 15px;
+    border-radius: 5px;
+    background-color: var(--background-dark);
+    color: var(--text-color-light);
+    border: 1px solid var(--primary-color);
+    appearance: none; /* Hilangkan default style dropdown */
+}
+
+/* Character Grid */
+.character-grid-container {
+    display: grid;
+    /* Grid 6 kolom untuk meniru tata letak UI yang dilampirkan */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 20px;
+}
+
+.character-card {
+    background-color: var(--background-darker);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(var(--primary-color), 0.5);
+}
+
+.character-card img {
+    width: 100%;
+    height: 250px; /* Tinggi tetap untuk gambar */
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    background-color: var(--primary-color); /* Latar belakang merah seperti di UI */
+    padding: 10px;
+    color: var(--text-color-light);
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.card-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.card-info p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+/* Tags untuk Tipe Karakter */
+.tag {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-color-light);
+    z-index: 10;
+}
+
+.tag.hero {
+    background-color: #007bff; /* Biru */
+}
+
+.tag.villain {
+    background-color: var(--primary-color); /* Merah */
+}
+
+.tag.anti-hero {
+    background-color: #6f42c1; /* Ungu */
+}
+
+.tag.civilian {
+    background-color: #6c757d; /* Abu-abu */
+}
+
+/* Load More Button */
+.load-more {
+    grid-column: 1 / -1; /* Membentang di seluruh grid */
+    text-align: center;
+    padding: 40px 0 20px;
+}

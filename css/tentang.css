@@ -1,0 +1,171 @@
+
+/* Struktur Halaman Tentang */
+.about-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+/* Hero Section */
+.about-hero {
+    text-align: center;
+    padding: 50px 0 70px;
+    border-bottom: 2px solid var(--secondary-color);
+    margin-bottom: 50px;
+}
+
+.text-gradient {
+    font-size: 3.5rem;
+    font-weight: 700;
+    /* Simulasi gradien warna Marvel */
+    background: linear-gradient(90deg, var(--primary-color) 0%, #ff6666 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: var(--primary-color);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--text-color-faded);
+    margin-top: 10px;
+}
+
+.about-icon {
+    font-size: 4rem;
+    color: var(--secondary-color);
+    margin-top: 20px;
+}
+
+/* Mission & Vision Section (2 Kolom) */
+.mission-vision {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.vision-card, .mission-card {
+    background-color: var(--background-darker);
+    padding: 40px;
+    border-radius: 10px;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    border-top: 4px solid var(--primary-color);
+}
+
+.vision-card i, .mission-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.mission-card h2, .vision-card h2 {
+    margin-bottom: 15px;
+}
+
+.mission-list {
+    list-style: none;
+    text-align: left;
+    padding-left: 0;
+    color: var(--text-color-faded);
+}
+
+.mission-list li {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="%23e3051b" d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>') no-repeat left center;
+    background-size: 15px;
+    padding-left: 25px;
+    margin-bottom: 8px;
+}
+
+
+/* System Features Section */
+.system-features h2 {
+    font-size: 2.5rem;
+    color: var(--text-color-light);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.feature-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background-color: var(--secondary-color);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.feature-text {
+    flex: 2;
+}
+
+.feature-text > p {
+    margin-bottom: 25px;
+    color: var(--text-color-faded);
+}
+
+.feature-box {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-left: 3px solid var(--primary-color);
+    background-color: var(--background-dark);
+    border-radius: 5px;
+}
+
+.feature-box i {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.feature-box h3 {
+    font-size: 1.2rem;
+    color: var(--text-color-light);
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.feature-box p {
+    font-size: 0.95rem;
+    color: var(--text-color-faded);
+}
+
+.image-placeholder {
+    flex: 1;
+    text-align: center;
+}
+
+.image-placeholder img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Call to Action */
+.call-to-action {
+    text-align: center;
+    padding: 50px 0;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.call-to-action h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.call-to-action p {
+    margin-bottom: 30px;
+    color: var(--text-color-faded);
+}
+
+.call-to-action .btn {
+    margin: 0 10px;
+}
