@@ -1,0 +1,372 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #0d001a; 
+    color: #f0f0f0;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-layout {
+    padding: 20px;
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ff0000; 
+}
+
+.admin-header h1 {
+    font-size: 2rem;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    font-weight: 800; 
+}
+
+.btn-create {
+    background-color: #0099ff;
+    color: #ffffff;
+    padding: 10px 20px; 
+    border-radius: 6px; 
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    font-size: 0.85rem; 
+    border: none;
+    cursor: pointer;
+}
+
+.btn-create:hover {
+    background-color: #0077cc;
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 10px rgba(0, 153, 255, 0.5);
+}
+
+.alert {
+    padding: 12px 18px; 
+    border-radius: 6px; 
+    margin-bottom: 25px; 
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); 
+}
+
+.alert.success {
+    background-color: rgba(40, 167, 69, 0.2) !important;
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.alert.error {
+    background-color: rgba(220, 53, 69, 0.2) !important;
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    background-color: #1a0033;
+    border-radius: 10px; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); 
+}
+
+.admin-table {
+    min-width: 900px; 
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table thead th {
+    color: #f0f0f0 !important;
+    background-color: #330066 !important;
+    padding: 12px 18px; 
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.admin-table tbody td {
+    color: #cccccc !important;
+    border-bottom: 1px solid #330066;
+    background-color: transparent;
+    padding: 12px 18px; 
+    vertical-align: middle;
+    max-width: 200px; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; 
+}
+
+.admin-table tbody td:first-child,
+.admin-table tbody td:nth-child(2), 
+.admin-table tbody td:nth-child(6), 
+.admin-table tbody td:last-child { 
+    white-space: nowrap;
+    max-width: 150px;
+    text-overflow: clip;
+}
+
+.admin-table tbody td:nth-child(2) {
+    text-align: center; 
+}
+
+.admin-table tbody td strong {
+    color: #f0f0f0;
+    font-weight: 700;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #230047 !important; 
+}
+
+.difficulty {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    text-align: center;
+    min-width: 80px;
+}
+
+.difficulty.easy {
+    background-color: rgba(40, 167, 69, 0.3);
+    color: #28a745;
+}
+
+.difficulty.medium {
+    background-color: rgba(0, 153, 255, 0.3);
+    color: #0099ff;
+}
+
+.difficulty.hard {
+    background-color: rgba(255, 153, 0, 0.3);
+    color: #ff9900;
+}
+
+.difficulty.very-hard {
+    background-color: rgba(255, 0, 0, 0.3);
+    color: #ff0000;
+}
+
+.actions {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn-edit, .btn-delete {
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin: 0 4px;
+    transition: all 0.2s;
+    border: none;
+}
+
+.btn-edit {
+    background-color: #00bfff;
+    color: #1a0033;
+}
+
+.btn-edit:hover {
+    background-color: #0099cc;
+    box-shadow: 0 2px 8px rgba(0, 191, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background-color: #ff4d4d;
+    color: #ffffff;
+}
+
+.btn-delete:hover {
+    background-color: #cc3939;
+    box-shadow: 0 2px 8px rgba(255, 77, 77, 0.5);
+    transform: translateY(-1px);
+}
+
+.admin-container > div:last-child > div[style] { 
+    background-color: #1a0033;
+    border-radius: 10px;
+    padding: 80px 20px !important;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.admin-container > div:last-child > div[style] i {
+    color: #4d0080 !important;
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        padding: 10px;
+    }
+    
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .btn-create {
+        width: 100%;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .admin-table {
+        min-width: 600px; 
+    }
+
+    .admin-table thead th {
+        padding: 10px 12px;
+        font-size: 0.75rem;
+    }
+
+    .admin-table tbody td {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    .btn-edit, .btn-delete {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+    }
+}
+/* Tambahkan CSS untuk layout utama, asumsikan ada 'main-wrapper' yang membungkus sidebar dan konten */
+.main-wrapper {
+    display: flex; /* Mengaktifkan layout Flexbox */
+    min-height: 100vh; /* Memastikan wrapper setidaknya setinggi viewport */
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 250px; /* **Tetapkan lebar tetap agar sidebar tidak ciut** */
+    flex-shrink: 0; /* **Penting: Mencegah sidebar menyusut** */
+    background-color: #110022; /* Contoh warna latar belakang */
+    color: #f0f0f0;
+    position: fixed; /* Opsi: Menjaga sidebar tetap di tempat saat scroll */
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+/* --- Paginasi Styles --- */
+.pagination-container {
+    display: flex;
+    justify-content: center; /* Pusatkan paginasi */
+    margin-top: 25px;
+    padding: 15px 0;
+}
+
+.pagination {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    border-radius: 6px;
+    overflow: hidden; /* Untuk membuat border radius terlihat bagus pada item */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.page-item {
+    display: inline;
+}
+
+.page-link {
+    color: #f0f0f0;
+    background-color: #330066; /* Warna latar belakang normal */
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+    border: 1px solid #4d0080;
+    margin-left: -1px; /* Overlap border */
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.page-item:first-child .page-link {
+    margin-left: 0;
+}
+
+.page-link:hover {
+    background-color: #4d0080; 
+    color: #fff;
+    z-index: 2; 
+}
+
+.page-item.active .page-link {
+    color: #fff;
+    background-color: #0099ff;
+    border-color: #0099ff;
+    z-index: 3;
+}
+
+.page-item.disabled .page-link {
+    color: #666;
+    pointer-events: none; 
+    background-color: #1a0033;
+    border-color: #4d0080;
+}
+.main-wrapper {
+    display: flex; 
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 250px; 
+    flex-shrink: 0; 
+    background-color: #110022; 
+    color: #f0f0f0;
+    position: fixed; 
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.main-content {
+    margin-left: 250px; 
+    flex-grow: 1; 
+    width: calc(100% - 250px); 
+}
+
+@media (max-width: 992px) {
+    .admin-sidebar {
+        left: -250px; 
+        position: fixed;
+    }
+    .page-content-wrapper {
+        margin-left: 0; 
+        width: 100%;
+    }
+}

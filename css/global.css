@@ -1,10 +1,11 @@
 :root {
-    --primary-color: #e3051b; /* Merah Marvel/Avengers */
-    --secondary-color: #3f195d; /* Ungu gelap dari latar belakang */
+    --primary-color: #e3051b;
+    --primary-color-rgb: 227, 5, 27; 
+    --secondary-color: #3f195d;
     --text-color-light: #ffffff;
     --text-color-faded: #cccccc;
-    --background-dark: #0f0516; 
-    --background-darker: #0d0411; 
+    --background-dark: #0f0516;
+    --background-darker: #0d0411;
     --font-family: 'Poppins', sans-serif;
 }
 
@@ -31,7 +32,7 @@ a:hover {
     color: var(--primary-color);
 }
 
-/* NAVBAR STYLING */
+/* --- NAVBAR STYLING --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -72,16 +73,17 @@ a:hover {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 0;
 }
 
-/* BUTTON STYLES */
+/* --- BUTTON STYLES --- */
 .btn {
     display: inline-block;
     padding: 10px 25px;
     border-radius: 5px;
     font-weight: 600;
     text-transform: uppercase;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.2s;
 }
 
 .btn.primary {
@@ -90,7 +92,8 @@ a:hover {
 }
 
 .btn.primary:hover {
-    background-color: #b50415; /* Merah lebih gelap */
+    background-color: #b50415;
+    transform: translateY(-2px);
 }
 
 .btn.secondary {
@@ -102,100 +105,200 @@ a:hover {
 .btn.secondary:hover {
     border-color: var(--primary-color);
     color: var(--primary-color);
+    transform: translateY(-2px);
 }
 
 .btn.tertiary {
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    padding: 12px 30px;
+    display: inline-block;
+    margin-top: 10px;
 }
 
-/* MAIN CONTENT LAYOUT */
+.btn.tertiary:hover {
+    background-color: #b50415;
+    transform: translateY(-2px);
+}
+
 .page-content {
-    width: 90%;
-    max-width: 1400px;
+    width: 100%;
     margin: 0 auto;
-    padding: 40px 0;
-    /* Menggunakan Grid untuk meniru layout 2 kolom utama pada desain */
-    display: grid;
-    grid-template-columns: 2fr 1fr; /* Kolom kiri lebih besar (Hero, Characters, Movies Left) dan Kolom Kanan (Movies Right, Comics, Footer Links) */
-    gap: 30px;
+    padding: 0;
 }
 
-/* HERO SECTION (KOLOM KIRI) */
+/* --- HERO SECTION STYLING --- */
+
 .hero-section {
-    grid-column: 1 / 2;
-    background: radial-gradient(circle at 10% 20%, var(--secondary-color) 0%, rgba(15, 5, 22, 0) 60%);
-    padding: 50px 0;
+    background: radial-gradient(circle at 10% 20%, var(--secondary-color) 0%, rgba(15, 5, 22, 0) 60%), var(--background-dark);
+    padding: 80px 5%;
     overflow: hidden;
     position: relative;
-    height: 700px; /* Tinggi tetap untuk menampung gambar besar */
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 600px;
+        padding: 50px 5%;
+    }
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
     max-width: 600px;
-    padding-right: 20px;
+    width: 100%;
 }
 
 .hero-content h1 {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     margin-bottom: 20px;
-    /* padding-left: 20px; */
     line-height: 1.1;
     text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 768px) {
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-content h1 {
+        font-size: 4.5rem;
+    }
 }
 
 .hero-content p {
     color: var(--text-color-faded);
     margin-bottom: 30px;
+    font-size: 1.1rem;
 }
 
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Container untuk Gambar Pahlawan */
 .hero-image {
     position: absolute;
     top: 0;
     right: 0;
     width: 100%;
     height: 100%;
+    pointer-events: none;
 }
+
 
 .cap-img {
     position: absolute;
-    right: 0;
+    right: 0; 
     bottom: 0;
-    width: 60%; /* Sesuaikan ukuran gambar */
-    height: auto;
+    width: auto; 
+    height: 100%; 
+    max-width: 650px; 
     z-index: 1;
+    object-fit: contain; 
+    opacity: 1; 
+    transform: translateX(15%); 
 }
 
+@media (min-width: 768px) {
+    .cap-img {
+        max-width: 550px;
+        right: 0;
+        opacity: 0.9;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cap-img {
+        max-width: 700px;
+        right: 5%;
+        opacity: 1;
+    }
+}
+
+@media (min-width: 1400px) {
+    .cap-img {
+        max-width: 800px;
+        right: 10%;
+    }
+}
+
+/* Gambar Spider-Man */
 .spider-img {
     position: absolute;
-    left: 20px;
-    bottom: 100px;
-    width: 20%;
+    left: 5%;
+    bottom: 30px;
+    width: 25%;
+    max-width: 120px;
     height: auto;
     z-index: 1;
+    filter: drop-shadow(0 0 10px rgba(227, 5, 27, 0.6));
+    animation: float 5s ease-in-out infinite;
 }
 
-/* CHARACTERS SECTION (KOLOM KIRI - Bawah Hero) */
+@media (max-width: 768px) {
+    .spider-img {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .spider-img {
+        max-width: 150px;
+        left: 8%;
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- CHARACTERS SECTION --- */
 .characters-section {
-    grid-column: 1 / 2;
-    padding: 40px 0;
+    padding: 60px 5%;
+    background-color: var(--background-dark);
 }
 
 .characters-section h2 {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     font-size: 2rem;
     border-left: 4px solid var(--primary-color);
-    padding-left: 10px;
+    padding-left: 15px;
 }
 
 .character-list {
     display: flex;
-    justify-content: space-between;
-    gap: 20px;
+    justify-content: flex-start;
+    gap: 30px;
     overflow-x: auto;
+    padding-bottom: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--background-darker);
+}
+
+.character-list::-webkit-scrollbar {
+    height: 8px;
+}
+
+.character-list::-webkit-scrollbar-track {
+    background: var(--background-darker);
+    border-radius: 10px;
+}
+
+.character-list::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
 }
 
 .character-card {
@@ -212,6 +315,7 @@ a:hover {
 .character-card img {
     width: 100%;
     height: auto;
+    border-radius: 8px;
     border-bottom: 3px solid transparent;
     transition: border-bottom-color 0.3s;
 }
@@ -220,14 +324,26 @@ a:hover {
     border-bottom-color: var(--primary-color);
 }
 
-/* RECENT MOVIES SECTION (KOLOM KIRI - Bawah Characters) */
+.character-card p {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* --- MOVIES SECTION --- */
 .movies-section {
-    grid-column: 1 / 2;
     display: flex;
+    flex-direction: column;
     background-color: var(--background-darker);
     border-radius: 10px;
     overflow: hidden;
-    margin-top: 30px;
+    margin: 50px 5%;
+}
+
+@media (min-width: 768px) {
+    .movies-section {
+        flex-direction: row;
+    }
 }
 
 .movies-left-panel {
@@ -235,18 +351,19 @@ a:hover {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 40px 20px;
+    background-color: var(--background-dark);
 }
 
 .gauntlet-img {
-    width: 80%;
-    max-width: 250px;
+    width: 70%;
+    max-width: 200px;
     height: auto;
 }
 
 .movies-right-panel {
     flex: 2;
-    padding: 30px;
+    padding: 40px 30px;
     background-color: var(--secondary-color);
 }
 
@@ -262,87 +379,93 @@ a:hover {
 
 .movie-list {
     display: flex;
-    gap: 15px;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
     margin-bottom: 20px;
+    justify-content: flex-start;
 }
 
 .movie-card {
     text-align: center;
     background-color: var(--background-dark);
-    padding: 10px;
-    border-radius: 5px;
+    padding: 15px;
+    border-radius: 8px;
+    min-width: 120px;
 }
 
 .movie-card img {
-    width: 100px; /* Ukuran thumbnail */
+    width: 100px;
     height: 150px;
     object-fit: cover;
     border-radius: 5px;
 }
 
 .movie-rating {
-    margin-top: 5px;
+    margin-top: 8px;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #ffc107; /* Warna emas/kuning untuk rating */
+    color: #ffc107;
 }
 
-/* COMICS SECTION (KOLOM KANAN - ATAS) */
-.comics-section {
-    grid-column: 2 / 3;
-    padding: 40px 0;
-    margin-top: 50px; /* Agar sejajar dengan Characters Section di kiri */
-}
-
-.comics-section h2 {
-    margin-bottom: 20px;
-    font-size: 2rem;
-}
-
-.comic-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.comic-card img {
-    width: 100%;
-    height: auto;
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-/* FOOTER LINKS SECTION (KOLOM KANAN - BAWAH) */
+/* --- FOOTER LINKS SECTION --- */
 .footer-links-section {
-    grid-column: 2 / 3;
-    background-color: var(--secondary-color);
-    padding: 30px;
+    background-color: var(--background-darker);
+    padding: 50px 5%;
     border-radius: 10px;
-    margin-top: 30px;
+    margin: 50px 5% 20px 5%;
 }
 
 .links-container {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.logo-area {
+    flex: 1 1 100%;
+    min-width: 150px;
+    margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+    .logo-area {
+        flex: 1;
+        margin-bottom: 0;
+    }
+    .link-column {
+        flex: 1;
+    }
 }
 
 .logo-area h3 {
     color: var(--primary-color);
-    margin-bottom: 15px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
 }
 
 .social-icons i {
-    font-size: 1.2rem;
-    margin-right: 15px;
-    cursor: pointer;
+    font-size: 1.5rem;
+    margin-right: 20px;
+    color: var(--text-color-light);
     transition: color 0.3s;
+    cursor: pointer;
+}
+
+.social-icons i:hover {
+    color: var(--primary-color);
 }
 
 .link-column h4 {
     color: var(--primary-color);
-    margin-bottom: 10px;
-    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
 }
 
 .link-column ul {
@@ -351,18 +474,31 @@ a:hover {
 }
 
 .link-column ul li a {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--text-color-faded);
-    line-height: 2;
+    line-height: 2.2;
 }
 
-/* FOOTER BAWAH */
+.link-column ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* --- FOOTER --- */
 .footer {
-    grid-column: 1 / 3; 
     text-align: center;
-    padding: 20px 0;
+    padding: 20px 5%;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     background-color: var(--background-darker);
     font-size: 0.85rem;
     color: var(--text-color-faded);
+}
+
+.page-content.quiz-layout,
+.page-content.tes-layout,
+.page-content.result-layout {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 5%;
 }

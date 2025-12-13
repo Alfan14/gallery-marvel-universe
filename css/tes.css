@@ -1,21 +1,26 @@
-
-/* Pengaturan umum halaman Tes */
+/* ======================================= */
+/* 1. PAGE CONTAINER & HERO SECTION */
+/* ======================================= */
 .tes-page {
+    max-width: 1050px; 
+    width: 90%;       
+    margin: 0 auto;    
+    padding: 60px 0;   
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 60px 5%;
+    align-items: center; 
 }
 
 .tes-hero {
     text-align: center;
-    margin-bottom: 50px;
-    max-width: 800px;
+    margin-bottom: 60px;
+    max-width: 960px; 
+    width: 90%; 
 }
 
 .tes-hero h1 {
     font-size: 3rem;
-    color: var(--primary-color); /* Merah */
+    color: var(--primary-color);
     margin-bottom: 10px;
 }
 
@@ -24,21 +29,23 @@
     color: var(--text-color-faded);
 }
 
-/* Container Kartu Tes */
+/* ======================================= */
+/* 2. CRITICAL FIX: CSS GRID FOR 3 CARDS */
+/* ======================================= */
+
 .tes-card-container {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 60px;
-    flex-wrap: wrap;
-    justify-content: center;
+    width: 960px; 
+    max-width: 960px;
+    margin: 0 auto 60px auto; 
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
 }
 
-/* Gaya Kartu Tes Individu */
 .tes-card {
-    background-color: var(--secondary-color); /* Ungu gelap */
+    background-color: var(--secondary-color);
     padding: 30px;
     border-radius: 10px;
-    width: 300px;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s, box-shadow 0.3s;
@@ -47,7 +54,7 @@
 
 .tes-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(var(--primary-color), 0.3);
+    box-shadow: 0 8px 25px rgba(var(--primary-color), 0.4);
 }
 
 .card-icon {
@@ -64,12 +71,11 @@
 .tes-card p {
     color: var(--text-color-faded);
     margin-bottom: 20px;
-    min-height: 70px; /* Memastikan tinggi kartu seragam */
+    min-height: 70px; 
 }
 
-/* Level Kesulitan */
 .difficulty {
-    display: block;
+    display: inline-block;
     margin-bottom: 15px;
     font-weight: 600;
     padding: 3px 10px;
@@ -78,22 +84,18 @@
     color: var(--text-color-light);
 }
 
-.difficulty.easy {
-    background-color: #4CAF50; /* Hijau */
-}
-.difficulty.medium {
-    background-color: #FFC107; /* Kuning/Emas */
-    color: var(--background-dark);
-}
-.difficulty.hard {
-    background-color: var(--primary-color); /* Merah */
-}
+.difficulty.easy { background-color: #4CAF50; }
+.difficulty.medium { background-color: #FFC107; color: var(--background-dark); }
+.difficulty.hard { background-color: var(--primary-color); }
 
 .start-quiz-btn {
     width: 100%;
 }
 
-/* Gaya untuk Area Kuis Aktif */
+/* ======================================= */
+/* 3. ACTIVE QUIZ AREA & RESPONSIVENESS */
+/* ======================================= */
+
 .quiz-active-area {
     width: 100%;
     max-width: 800px;
@@ -101,23 +103,102 @@
     padding: 40px;
     border-radius: 10px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    margin-top: 20px; 
 }
 
-.quiz-active-area h2 {
-    font-size: 2rem;
+.quiz-active-area h2#quiz-title {
+    font-size: 2.2rem; 
     color: var(--primary-color);
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     text-align: center;
+    text-transform: uppercase;
+    border-bottom: 2px solid rgba(227, 5, 27, 0.2); 
+    padding-bottom: 15px;
+}
+
+#quiz-content {
+    min-height: 200px;
+    padding: 20px 0;
+}
+
+.question-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color-light);
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+.answer-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.answer-option {
+    background-color: var(--secondary-color);
+    color: var(--text-color-light);
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, border 0.2s, transform 0.1s;
+    border: 1px solid transparent;
+    font-size: 1.05rem;
+}
+
+.answer-option:hover {
+    background-color: rgba(var(--primary-color-rgb), 0.1);
+    border: 1px solid var(--primary-color);
+}
+
+.answer-option.selected {
+    background-color: var(--primary-color);
+    font-weight: 700;
+    color: white;
+    border: 1px solid var(--primary-color);
+    transform: scale(1.02);
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    background-color: var(--background-dark); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-color-light);
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(var(--primary-color-rgb), 0.5);
 }
 
 .quiz-controls {
     display: flex;
     justify-content: space-between;
-    margin-top: 30px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
 }
 
-/* Gaya untuk konten kuis (opsi jawaban, dll. - akan diisi oleh JS) */
-#quiz-content {
-    min-height: 200px; /* Jaga ruang saat kuis dimuat */
-    padding: 20px 0;
+@media (max-width: 600px) {
+    .quiz-active-area {
+        padding: 20px;
+    }
+    .question-text {
+        font-size: 1.3rem;
+    }
+    .quiz-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .btn {
+        width: 100%;
+    }
 }
+

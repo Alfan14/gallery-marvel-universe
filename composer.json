@@ -1,0 +1,8 @@
+{
+    "name": "marvel/gallery-marvel-universe",
+    "description": "none",
+    "minimum-stability": "stable",
+    "require": {
+        "cloudinary/cloudinary_php": "^3.1"
+    }
+}

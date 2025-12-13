@@ -1,0 +1,245 @@
+
+.container {
+    padding: 40px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.form-header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-shadow: 0 0 10px rgba(227, 5, 27, 0.4);
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: 1px solid var(--secondary-color);
+}
+
+.btn-back:hover {
+    background-color: #4d2373;
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+}
+
+/* --- Form Container --- */
+.character-form {
+    background: #1a0b24;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--border-color);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+@media (min-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr 1fr; /* Dua kolom di desktop */
+    }
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.form-group .required {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-left: 2px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+.form-row .form-group {
+    flex: 1;
+}
+
+/* --- Input Fields --- */
+.character-form input[type="text"],
+.character-form input[type="number"],
+.character-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--background-dark);
+    border: 1px solid #4d2373;
+    border-radius: 6px;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: vertical;
+}
+
+.character-form input:focus,
+.character-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(227, 5, 27, 0.5);
+    background-color: #110022;
+}
+
+.character-form input::placeholder,
+.character-form textarea::placeholder {
+    color: var(--text-faded);
+    opacity: 0.6;
+}
+
+/* --- File Upload Styling --- */
+.file-upload-wrapper input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 600;
+    border: none;
+    background-color: transparent;
+}
+/* Menyembunyikan tampilan input default dan menggunakan tombol custom (jika perlu JS) */
+/* Untuk saat ini, kita hanya akan memperbaiki tampilan input standar */
+
+.form-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    color: var(--text-faded);
+}
+
+/* --- Message/Alert Styling (Error/Success) --- */
+.message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid;
+}
+
+.message.success {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.message.error {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+/* --- Form Actions/Buttons --- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end; /* Posisikan tombol ke kanan */
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-submit,
+.btn-cancel {
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none; /* untuk .btn-cancel */
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(227, 5, 27, 0.5);
+}
+
+.btn-submit:hover {
+    background-color: #b50415;
+    transform: translateY(-2px);
+}
+
+.btn-cancel {
+    background-color: #495057; /* Abu-abu netral */
+    color: var(--text-light);
+}
+
+.btn-cancel:hover {
+    background-color: #343a40;
+    transform: translateY(-2px);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 10px;
+    }
+    .form-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .form-header h1 {
+        font-size: 1.8rem;
+    }
+    .btn-back {
+        width: 100%;
+        justify-content: center;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.admin-main .container {
+    background: none;
+    padding: 0;
+}
